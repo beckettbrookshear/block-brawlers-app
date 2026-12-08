@@ -36,10 +36,23 @@ jobs:
         env:
           CSC_IDENTITY_AUTO_DISCOVERY: 'false'
 
+      # The app as a plain folder: unzip it anywhere and double-click
+      # "Block Brawlers.exe". Nothing to install.
+      - name: Make the folder
+        shell: bash
+        run: |
+          VER=$(node -p "require('./package.json').version")
+          cd dist
+          mv win-unpacked "Block Brawlers"
+          cp ../folder-readme.txt "Block Brawlers/HOW TO PLAY.txt"
+          7z a -tzip "Block-Brawlers-Windows-Folder-$VER.zip" "Block Brawlers" > /dev/null
+
       - uses: actions/upload-artifact@v7
         with:
           name: Block-Brawlers-Windows
-          path: dist/*.exe
+          path: |
+            dist/*.exe
+            dist/*.zip
 
       - name: Make a Release
         if: startsWith(github.ref, 'refs/tags/v')
@@ -47,6 +60,6 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh release create "$GITHUB_REF_NAME" dist/*.exe \
+          gh release create "$GITHUB_REF_NAME" dist/*.exe dist/*.zip \
             --title "Block Brawlers $GITHUB_REF_NAME" \
-            --notes "Download **Block-Brawlers-Setup** to install it, or **Block-Brawlers-Portable** to play without installing. Windows may say it \"protected your PC\" because the app isn't signed: click **More info**, then **Run anyway**."
+            --notes "Download **Block-Brawlers-Setup** to install it, **Block-Brawlers-Portable** to play without installing, or **Block-Brawlers-Windows-Folder** for the app as a folder (unzip it anywhere, then double-click Block Brawlers.exe). Windows may say it \"protected your PC\" because the app isn't signed: click **More info**, then **Run anyway**."
