@@ -2,7 +2,7 @@
   "name": "block-brawlers",
   "productName": "Block Brawlers",
   "version": "1.0.1",
-  "description": "Block Brawlers as a Windows app: boxing, airplanes, dungeons and the Mega Mix world, built for Xbox controllers",
+  "description": "Block Universe as a Windows app: boxing, airplanes, dungeons and the Mega Mix world, built for Xbox controllers",
   "author": "Block Brawlers",
   "license": "UNLICENSED",
   "private": true,
@@ -41,7 +41,7 @@
       "allowToChangeInstallationDirectory": true,
       "createDesktopShortcut": true,
       "createStartMenuShortcut": true,
-      "shortcutName": "Block Brawlers",
+      "shortcutName": "Block Universe",
       "artifactName": "Block-Brawlers-Setup-${version}.exe"
     },
     "portable": {

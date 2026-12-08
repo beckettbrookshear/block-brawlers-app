@@ -61,5 +61,5 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           gh release create "$GITHUB_REF_NAME" dist/*.exe dist/*.zip \
-            --title "Block Brawlers $GITHUB_REF_NAME" \
+            --title "Block Universe $GITHUB_REF_NAME" \
             --notes "Download **Block-Brawlers-Setup** to install it, **Block-Brawlers-Portable** to play without installing, or **Block-Brawlers-Windows-Folder** for the app as a folder (unzip it anywhere, then double-click Block Brawlers.exe). Windows may say it \"protected your PC\" because the app isn't signed: click **More info**, then **Run anyway**."

@@ -1,6 +1,6 @@
-# Block Brawlers for Windows
+# Block Universe for Windows
 
-The Windows app version of [Block Brawlers](https://github.com/beckettbrookshear/boxing): boxing,
+The Windows app version of [Block Universe](https://github.com/beckettbrookshear/boxing): boxing,
 airplane dogfights, the dungeon crawl and the Mega Mix world, built for Xbox controllers.
 
 It's a normal Windows app with its own window, a Start menu entry and a desktop shortcut. You
