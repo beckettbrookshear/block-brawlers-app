@@ -1,0 +1,51 @@
+{
+  "name": "block-brawlers",
+  "productName": "Block Brawlers",
+  "version": "1.0.0",
+  "description": "Block Brawlers as a Windows app: boxing, airplanes, dungeons and the Mega Mix world, built for Xbox controllers",
+  "author": "Block Brawlers",
+  "license": "UNLICENSED",
+  "private": true,
+  "main": "main.js",
+  "scripts": {
+    "game": "node scripts/copy-game.js",
+    "start": "electron .",
+    "dist": "electron-builder --win --publish never"
+  },
+  "devDependencies": {
+    "electron": "45.6.1",
+    "electron-builder": "26.18.0"
+  },
+  "build": {
+    "appId": "com.blockbrawlers.app",
+    "productName": "Block Brawlers",
+    "files": [
+      "main.js",
+      "package.json",
+      "game/**/*"
+    ],
+    "directories": {
+      "output": "dist",
+      "buildResources": "build"
+    },
+    "win": {
+      "icon": "build/icon.png",
+      "target": [
+        { "target": "nsis", "arch": ["x64"] },
+        { "target": "portable", "arch": ["x64"] }
+      ]
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "Block Brawlers",
+      "artifactName": "Block-Brawlers-Setup-${version}.exe"
+    },
+    "portable": {
+      "artifactName": "Block-Brawlers-Portable-${version}.exe"
+    }
+  }
+}
