@@ -10,8 +10,8 @@ don't need Python or Chrome.
 
 1. Open the [Releases page](https://github.com/beckettbrookshear/block-brawlers-app/releases) and
    download **Block-Brawlers-Setup-….exe**. Or get **Block-Brawlers-Portable-….exe** to play
-   without installing, or **Block-Brawlers-Windows-Folder-….zip** for the app as a plain folder:
-   unzip it anywhere and double-click **Block Brawlers.exe** inside.
+   without installing, or **Block-Universe-Windows-Folder-….zip** for the app as a plain folder:
+   right-click it, choose **Extract All**, then double-click **Play Block Universe** inside.
 2. Run it. Windows may say **"Windows protected your PC"** because the app isn't signed. Click
    **More info**, then **Run anyway**.
 3. Plug in an Xbox controller (USB or Bluetooth) and play.

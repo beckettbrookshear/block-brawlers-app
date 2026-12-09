@@ -36,20 +36,33 @@ jobs:
         env:
           CSC_IDENTITY_AUTO_DISCOVERY: 'false'
 
-      # The app as a plain folder: unzip it anywhere and double-click
-      # "Block Brawlers.exe". Nothing to install.
+      # The app as a plain folder for people new to computers: unzip it and
+      # double-click "Play Block Universe". The Electron files (lots of them)
+      # go in "game files"; the launcher (launcher/Play.cs) is the only .exe
+      # at the top. Nothing to install.
+      - name: Make the launcher
+        shell: bash
+        run: |
+          python -m pip install --quiet pillow
+          python -c "from PIL import Image; Image.open('build/icon.png').save('dist/play.ico', sizes=[(16,16),(24,24),(32,32),(48,48),(64,64),(128,128),(256,256)])"
+          CSC="$WINDIR/Microsoft.NET/Framework64/v4.0.30319/csc.exe"
+          "$CSC" -nologo -target:winexe -optimize -win32icon:dist/play.ico -r:System.Windows.Forms.dll -out:"dist/Play Block Universe.exe" launcher/Play.cs
+
       - name: Make the folder
         shell: bash
         run: |
           VER=$(node -p "require('./package.json').version")
           cd dist
-          mv win-unpacked "Block Brawlers"
-          cp ../folder-readme.txt "Block Brawlers/HOW TO PLAY.txt"
-          7z a -tzip "Block-Brawlers-Windows-Folder-$VER.zip" "Block Brawlers" > /dev/null
+          test -f "win-unpacked/Block Universe.exe"
+          mkdir "Block Universe"
+          mv win-unpacked "Block Universe/game files"
+          mv "Play Block Universe.exe" "Block Universe/"
+          cp ../folder-readme.txt "Block Universe/HOW TO PLAY.txt"
+          7z a -tzip "Block-Universe-Windows-Folder-$VER.zip" "Block Universe" > /dev/null
 
       - uses: actions/upload-artifact@v7
         with:
-          name: Block-Brawlers-Windows
+          name: Block-Universe-Windows
           path: |
             dist/*.exe
             dist/*.zip
@@ -62,4 +75,4 @@ jobs:
         run: |
           gh release create "$GITHUB_REF_NAME" dist/*.exe dist/*.zip \
             --title "Block Universe $GITHUB_REF_NAME" \
-            --notes "Download **Block-Brawlers-Setup** to install it, **Block-Brawlers-Portable** to play without installing, or **Block-Brawlers-Windows-Folder** for the app as a folder (unzip it anywhere, then double-click Block Brawlers.exe). Windows may say it \"protected your PC\" because the app isn't signed: click **More info**, then **Run anyway**."
+            --notes "**Easiest:** download **Block-Universe-Windows-Folder**, right-click it and choose **Extract All**, then double-click **Play Block Universe** in the folder. Or download **Block-Brawlers-Setup** to install it, or **Block-Brawlers-Portable** to play without installing. Windows may say it \"protected your PC\" because the app isn't signed: click **More info**, then **Run anyway**."
