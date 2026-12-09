@@ -1,6 +1,6 @@
-# Block Universe for Windows
+# Game Galaxy for Windows
 
-The Windows app version of [Block Universe](https://github.com/beckettbrookshear/boxing): boxing,
+The Windows app version of [Game Galaxy](https://github.com/beckettbrookshear/boxing): boxing,
 airplane dogfights, the dungeon crawl and the Mega Mix world, built for Xbox controllers.
 
 It's a normal Windows app with its own window, a Start menu entry and a desktop shortcut. You
@@ -9,9 +9,9 @@ don't need Python or Chrome.
 ## Install it
 
 1. Open the [Releases page](https://github.com/beckettbrookshear/block-brawlers-app/releases) and
-   download **Block-Brawlers-Setup-….exe**. Or get **Block-Brawlers-Portable-….exe** to play
-   without installing, or **Block-Universe-Windows-Folder-….zip** for the app as a plain folder:
-   right-click it, choose **Extract All**, then double-click **Play Block Universe** inside.
+   download **Game-Galaxy-Setup-….exe**. Or get **Game-Galaxy-Portable-….exe** to play
+   without installing, or **Game-Galaxy-Windows-Folder-….zip** for the app as a plain folder:
+   right-click it, choose **Extract All**, then double-click **Play Game Galaxy** inside.
 2. Run it. Windows may say **"Windows protected your PC"** because the app isn't signed. Click
    **More info**, then **Run anyway**.
 3. Plug in an Xbox controller (USB or Bluetooth) and play.

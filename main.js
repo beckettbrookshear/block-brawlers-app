@@ -144,7 +144,7 @@ function createWindow(port) {
     width: 1280,
     height: 760,
     show: false,
-    title: 'Block Universe',
+    title: 'Game Galaxy',
     backgroundColor: '#05060a',
     icon: path.join(GAME, 'icons', 'icon-512.png'),
     autoHideMenuBar: true,

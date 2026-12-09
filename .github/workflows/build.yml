@@ -37,7 +37,7 @@ jobs:
           CSC_IDENTITY_AUTO_DISCOVERY: 'false'
 
       # The app as a plain folder for people new to computers: unzip it and
-      # double-click "Play Block Universe". The Electron files (lots of them)
+      # double-click "Play Game Galaxy". The Electron files (lots of them)
       # go in "game files"; the launcher (launcher/Play.cs) is the only .exe
       # at the top. Nothing to install.
       - name: Make the launcher
@@ -46,23 +46,23 @@ jobs:
           python -m pip install --quiet pillow
           python -c "from PIL import Image; Image.open('build/icon.png').save('dist/play.ico', sizes=[(16,16),(24,24),(32,32),(48,48),(64,64),(128,128),(256,256)])"
           CSC="$WINDIR/Microsoft.NET/Framework64/v4.0.30319/csc.exe"
-          "$CSC" -nologo -target:winexe -optimize -win32icon:dist/play.ico -r:System.Windows.Forms.dll -out:"dist/Play Block Universe.exe" launcher/Play.cs
+          "$CSC" -nologo -target:winexe -optimize -win32icon:dist/play.ico -r:System.Windows.Forms.dll -out:"dist/Play Game Galaxy.exe" launcher/Play.cs
 
       - name: Make the folder
         shell: bash
         run: |
           VER=$(node -p "require('./package.json').version")
           cd dist
-          test -f "win-unpacked/Block Universe.exe"
-          mkdir "Block Universe"
-          mv win-unpacked "Block Universe/game files"
-          mv "Play Block Universe.exe" "Block Universe/"
-          cp ../folder-readme.txt "Block Universe/HOW TO PLAY.txt"
-          7z a -tzip "Block-Universe-Windows-Folder-$VER.zip" "Block Universe" > /dev/null
+          test -f "win-unpacked/Game Galaxy.exe"
+          mkdir "Game Galaxy"
+          mv win-unpacked "Game Galaxy/game files"
+          mv "Play Game Galaxy.exe" "Game Galaxy/"
+          cp ../folder-readme.txt "Game Galaxy/HOW TO PLAY.txt"
+          7z a -tzip "Game-Galaxy-Windows-Folder-$VER.zip" "Game Galaxy" > /dev/null
 
       - uses: actions/upload-artifact@v7
         with:
-          name: Block-Universe-Windows
+          name: Game-Galaxy-Windows
           path: |
             dist/*.exe
             dist/*.zip
@@ -74,5 +74,5 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           gh release create "$GITHUB_REF_NAME" dist/*.exe dist/*.zip \
-            --title "Block Universe $GITHUB_REF_NAME" \
-            --notes "**Easiest:** download **Block-Universe-Windows-Folder**, right-click it and choose **Extract All**, then double-click **Play Block Universe** in the folder. Or download **Block-Brawlers-Setup** to install it, or **Block-Brawlers-Portable** to play without installing. Windows may say it \"protected your PC\" because the app isn't signed: click **More info**, then **Run anyway**."
+            --title "Game Galaxy $GITHUB_REF_NAME" \
+            --notes "**Easiest:** download **Game-Galaxy-Windows-Folder**, right-click it and choose **Extract All**, then double-click **Play Game Galaxy** in the folder. Or download **Game-Galaxy-Setup** to install it, or **Game-Galaxy-Portable** to play without installing. Windows may say it \"protected your PC\" because the app isn't signed: click **More info**, then **Run anyway**."

@@ -1,14 +1,14 @@
-BLOCK UNIVERSE
-==============
+GAME GALAXY
+===========
 
-TO PLAY: double-click "Play Block Universe".
+TO PLAY: double-click "Play Game Galaxy".
 
 That's it. Nothing to install.
 
 - The first time, Windows may say "Windows protected your PC".
   Click "More info", then "Run anyway". (It says that because the
   game isn't signed by a big company.)
-- Want an icon on your Desktop? Right-click "Play Block Universe",
+- Want an icon on your Desktop? Right-click "Play Game Galaxy",
   choose "Show more options", then "Send to" > "Desktop (create shortcut)".
 - Keep everything in this folder together. You can move the whole
   folder anywhere (Desktop, Documents, a USB stick).

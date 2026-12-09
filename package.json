@@ -1,8 +1,8 @@
 {
   "name": "block-brawlers",
   "productName": "Block Brawlers",
-  "version": "1.0.2",
-  "description": "Block Universe as a Windows app: boxing, airplanes, dungeons and the Mega Mix world, built for Xbox controllers",
+  "version": "1.0.3",
+  "description": "Game Galaxy as a Windows app: boxing, airplanes, dungeons and the Mega Mix world, built for Xbox controllers",
   "author": "Block Brawlers",
   "license": "UNLICENSED",
   "private": true,
@@ -19,7 +19,7 @@
   "build": {
     "appId": "com.blockbrawlers.app",
     "productName": "Block Brawlers",
-    "executableName": "Block Universe",
+    "executableName": "Game Galaxy",
     "files": [
       "main.js",
       "package.json",
@@ -42,11 +42,11 @@
       "allowToChangeInstallationDirectory": true,
       "createDesktopShortcut": true,
       "createStartMenuShortcut": true,
-      "shortcutName": "Block Universe",
-      "artifactName": "Block-Brawlers-Setup-${version}.exe"
+      "shortcutName": "Game Galaxy",
+      "artifactName": "Game-Galaxy-Setup-${version}.exe"
     },
     "portable": {
-      "artifactName": "Block-Brawlers-Portable-${version}.exe"
+      "artifactName": "Game-Galaxy-Portable-${version}.exe"
     }
   }
 }
