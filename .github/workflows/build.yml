@@ -46,7 +46,8 @@ jobs:
           python -m pip install --quiet pillow
           python -c "from PIL import Image; Image.open('build/icon.png').save('dist/play.ico', sizes=[(16,16),(24,24),(32,32),(48,48),(64,64),(128,128),(256,256)])"
           CSC="$WINDIR/Microsoft.NET/Framework64/v4.0.30319/csc.exe"
-          "$CSC" -nologo -target:winexe -optimize -win32icon:dist/play.ico -r:System.Windows.Forms.dll -out:"dist/Play Game Galaxy.exe" launcher/Play.cs
+          MSYS_NO_PATHCONV=1 "$CSC" -nologo -target:winexe -optimize '-win32icon:dist\play.ico' -r:System.Windows.Forms.dll '-out:dist\Play Game Galaxy.exe' 'launcher\Play.cs'
+          test -f "dist/Play Game Galaxy.exe"
 
       - name: Make the folder
         shell: bash
